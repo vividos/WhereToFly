@@ -13,10 +13,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint --config eslint.config.mjs src",
     "lint:fix": "eslint --config eslint.config.mjs src --fix",
-    "build": "webpack --config webpack.config.js",
-    "build-release": "webpack --config webpack.prod.config.js",
-    "serve": "webpack serve",
-    "watch": "webpack --watch"
+    "build": "node esbuild.mjs debug",
+    "build-release": "node esbuild.mjs release",
+    "serve": "node esbuild.mjs serve",
+    "watch": "node esbuild.mjs watch"
   },
   "repository": {
     "type": "git",
@@ -26,19 +26,14 @@
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "copy-webpack-plugin": "^14.0.0",
-    "css-loader": "^7.1.5",
+    "dotenv": "^17.4.2",
+    "esbuild": "^0.27.4",
+    "esbuild-plugin-copy": "^2.1.1",
     "eslint": "^10.15.0",
     "eslint-plugin-jsdoc": "^65.4.6",
     "eslint-plugin-unicorn": "^79.0.0",
-    "globals": "^17.14.0",
-    "html-webpack-plugin": "^5.6.8",
-    "mini-css-extract-plugin": "^2.10.2",
-    "minimizer-webpack-plugin": "^5.14.0",
-    "strip-pragma-loader": "^1.0.1",
-    "webpack": "^5.112.2",
-    "webpack-cli": "^7.3.1",
-    "webpack-dev-server": "^6.1.0"
+    "globals": "^17.14.0"
+
   },
   "dependencies": {
     "cesium": "^1.145.0",
