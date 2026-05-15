@@ -14,6 +14,8 @@
             max-width: 80% !important;
         }
     </style>
+    <script type="module" src="js/mapView.js"></script>
+    <link href="js/mapView.css" rel="stylesheet">
 </head>
 <body class="map-element-fullscreen" style="margin: 0px; background-color: black">
 
@@ -104,20 +106,22 @@
 
     <script type="module">
 
+        import { MapView } from './js/mapView.js';
+
         // function used to call to C#
         function callAction(funcName, params) {
             console.log("callback://" + funcName + "/" + JSON.stringify(params));
         }
 
-        let map = new WhereToFly.mapView.MapView({
+        let map = new MapView({
             id: 'mapElement',
             messageBandId: 'messageBand',
             terrainStatusBandId: 'terrainStatusBand',
             liveTrackToolbarId: 'liveTrackToolbar',
             heightProfileElementId: 'heightProfileView',
             callback: callAction,
-            bingMapsApiKey: "<%= htmlWebpackPlugin.options.apiKeys.BING_MAPS_API_KEY %>",
-            cesiumIonApiKey: "<%= htmlWebpackPlugin.options.apiKeys.CESIUM_ION_API_KEY %>",
+            bingMapsApiKey: "BING_MAPS_API_KEY",
+            cesiumIonApiKey: "CESIUM_ION_API_KEY",
             initialCenterPoint: { latitude: 47.6764385, longitude: 11.8710533 },
             initialViewingDistance: 5000.0
         });

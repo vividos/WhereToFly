@@ -6,18 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>HeightProfileView Test</title>
     <base target="_blank" />
+    <script type="module" src="js/heightProfileView.js"></script>
+    <link href="js/heightProfileView.css" rel="stylesheet">
 </head>
 <body class="chart-body-fullscreen">
 
     <div id="heightProfileView" class="chart-and-toolbar-container chart-and-toolbar-container-top"></div>
 
     <script type="module">
+
+        import { HeightProfileView } from "./js/heightProfileView.js";
+
         // function used to call to C#
         function callAction(funcName, params) {
             console.log("callback://" + funcName + "/" + JSON.stringify(params));
         }
 
-        let heightProfileView = new WhereToFly.heightProfileView.HeightProfileView({
+        let heightProfileView = new HeightProfileView({
             id: 'heightProfileView',
             callback: callAction,
             setBodyBackgroundColor: true,
