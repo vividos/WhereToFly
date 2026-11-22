@@ -117,7 +117,9 @@ export class MapView {
             useEntityClustering: true
         };
 
-        this.options = { ...defaultOptions, ...options };
+        const apiKeyOptions = Utils.getApiKeys();
+
+        this.options = { ...defaultOptions, ...apiKeyOptions, ...options };
 
         if (this.options.callback === undefined)
             this.options.callback = Utils.callAction;

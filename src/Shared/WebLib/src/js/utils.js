@@ -1,4 +1,4 @@
-/*global callback */
+/*global callback BING_MAPS_API_KEY CESIUM_ION_API_KEY */
 
 /**
  * function used to call to C# WebView
@@ -22,4 +22,15 @@ export function callAction(action, params) {
     }
     else
         console.warn("unhandled callAction() case!");
+}
+
+/**
+ * Gets API keys to use for the map view
+ * @returns {object} api keys to use
+ */
+export function getApiKeys() {
+    return {
+        bingMapsApiKey: BING_MAPS_API_KEY,
+        cesiumIonApiKey: CESIUM_ION_API_KEY
+    };
 }
