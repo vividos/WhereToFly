@@ -47,7 +47,7 @@ const options = {
             assets: [
                 { from: "./src/images/*", to: "./images" },
                 {
-                    from: "./Assets/**/*",
+                    from: "./node_modules/cesium/Build/Cesium/Assets/**/*",
                     to: "./js/Assets"
                 },
                 {
@@ -65,6 +65,9 @@ const options = {
                 { from: "./node_modules/cesium/Build/Cesium/Workers/**/*", to: "./js/Workers" },
                 { from: "./node_modules/cesium/Build/Cesium/ThirdParty/Workers/**/*", to: "./js/ThirdParty/Workers" }
             ],
+            globbyOptions: {
+                ignore: ["**/Assets/Textures/**"],
+            },
             watch: true,
         }),
     ],
