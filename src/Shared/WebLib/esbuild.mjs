@@ -3,36 +3,9 @@
 import * as esbuild from "esbuild"
 import { copy } from "esbuild-plugin-copy";
 import "dotenv/config"
-import * as fs from "fs/promises";
 
 const buildType = (process.argv[2] || "debug");
 const isRelease = buildType === "release";
-
-async function replaceInFile(filename, textToReplace, replacementText){
-    const originalText = await fs.readFile(filename, "utf8");
-    const modifiedText = originalText.replace(textToReplace, replacementText);
-    await fs.writeFile(filename, modifiedText, "utf8");
-}
-
-let postBuildPlugin = {
-    name: "postBuildPlugin",
-    setup(build) {
-        const options = build.initialOptions;
-        build.onEnd(async result => {
-            if (result.errors.length == 0) {
-                console.log("post build plugin...");
-
-                // replace API keys in mapTest.html
-                if (options.entryPoints.includes("./src/mapTest.html")) {
-                    console.log("replacing API keys in mapTest.html...");
-                    const filename = options.outdir + "/mapTest.html";
-                    await replaceInFile(filename, "CESIUM_ION_API_KEY", process.env.CESIUM_ION_API_KEY);
-                    await replaceInFile(filename, "BING_MAPS_API_KEY", process.env.BING_MAPS_API_KEY);
-                }
-            }
-        });
-    }
-}
 
 console.info("building with type " + buildType + ", release=" + isRelease);
 
@@ -56,13 +29,14 @@ const options = {
     metafile: true,
     legalComments: "external",
     define: {
-        CESIUM_BASE_URL: JSON.stringify("./js/")
+        CESIUM_BASE_URL: JSON.stringify("./js/"),
+        CESIUM_ION_API_KEY: JSON.stringify(process.env.CESIUM_ION_API_KEY),
+        BING_MAPS_API_KEY: JSON.stringify(process.env.BING_MAPS_API_KEY)
     },
     loader: {
         ".html": "copy"
     },
     plugins: [
-        postBuildPlugin,
         copy({
             assets: [
                 { from: "./src/images/*", to: "./images" },
