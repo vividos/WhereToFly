@@ -26,14 +26,13 @@
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "dotenv": "^17.4.2",
-    "esbuild": "^0.27.4",
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
     "esbuild-plugin-copy": "^2.1.1",
     "eslint": "^10.15.0",
     "eslint-plugin-jsdoc": "^65.4.6",
     "eslint-plugin-unicorn": "^79.0.0",
     "globals": "^17.14.0"
-
   },
   "dependencies": {
     "cesium": "^1.145.0",
@@ -41,5 +40,8 @@
     "chartjs-adapter-dayjs-4": "^1.0.4",
     "chartjs-plugin-zoom": "^2.2.0",
     "dayjs": "^1.11.23"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
