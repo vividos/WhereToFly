@@ -19,7 +19,7 @@ const options = {
         "./src/heightProfileView.html",
         "./src/heightProfileTest.html"
     ],
-    outdir: "./dist-esbuild",
+    outdir: "./dist",
     bundle: true,
     format: "esm",
     target: "es2020",
@@ -85,7 +85,7 @@ try {
     {
         const context = await esbuild.context(options);
         await context.serve({
-            servedir: "dist-esbuild",
+            servedir: "dist",
             port: 8080
         });
     }
