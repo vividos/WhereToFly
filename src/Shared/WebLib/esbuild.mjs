@@ -2,6 +2,7 @@
 
 import * as esbuild from "esbuild"
 import { copy } from "esbuild-plugin-copy";
+import { stripPragmaPlugin } from "./stripPragmaEsbuildPlugin.mjs"
 import "dotenv/config"
 
 const buildType = (process.argv[2] || "debug");
@@ -37,6 +38,11 @@ const options = {
         ".html": "copy"
     },
     plugins: [
+        stripPragmaPlugin({
+            pragmas: {
+                debug: isRelease
+            }
+        }),
         copy({
             assets: [
                 { from: "./src/images/*", to: "./images" },
