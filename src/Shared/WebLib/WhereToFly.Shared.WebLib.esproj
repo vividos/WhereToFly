@@ -24,7 +24,7 @@
     <NpmSourceFiles Include="$(PackageJsonDirectory)src\**" />
     <NpmSourceFiles Include="$(PackageJsonDirectory)package.json" />
     <NpmSourceFiles Include="$(PackageJsonDirectory)package-lock.json" />
-    <NpmSourceFiles Include="$(PackageJsonDirectory)webpack.*.json" />
+    <NpmSourceFiles Include="$(PackageJsonDirectory)esbuild.mjs" />
 
     <!-- This lists (a subset of) files that are output by the build; the list
          doesn't need to be exhaustive, but at least one file that's always
