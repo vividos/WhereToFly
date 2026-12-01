@@ -30,7 +30,7 @@
          doesn't need to be exhaustive, but at least one file that's always
          created/modified by the build -->
     <NpmOutputFiles Include="$(BuildOutputFolder)mapView.html" />
-    <NpmOutputFiles Include="$(BuildOutputFolder)js\WhereToFly.mapView.js" />
+    <NpmOutputFiles Include="$(BuildOutputFolder)js\mapView.js" />
   </ItemGroup>
 
   <!-- This targets check if the project files or source files are newer than
