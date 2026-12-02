@@ -106,14 +106,14 @@
 
     <script type="module">
 
-        import { MapView } from './js/mapView.js';
+        import { createMapView } from './js/mapView.js';
 
         // function used to call to C#
         function callAction(funcName, params) {
             console.log("callback://" + funcName + "/" + JSON.stringify(params));
         }
 
-        let map = new MapView({
+        let map = await createMapView({
             id: 'mapElement',
             messageBandId: 'messageBand',
             terrainStatusBandId: 'terrainStatusBand',
@@ -123,8 +123,6 @@
             initialCenterPoint: { latitude: 47.6764385, longitude: 11.8710533 },
             initialViewingDistance: 5000.0
         });
-
-        await map.initMap();
 
         window.map = map;
 

@@ -429,12 +429,10 @@ public class MapView :
         };
 
         string js = string.Format(
-            "map = new WhereToFly.mapView.MapView({0});",
+            "await createMapView({0});",
             ConvertAnonymousObjectToJson(options));
 
         this.RunJavaScript(js);
-
-        this.RunJavaScript("await map.initMap();");
 
         await this.MapInitializedTask;
     }
