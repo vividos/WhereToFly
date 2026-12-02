@@ -3449,3 +3449,9 @@ export class MapView {
         reader.readAsDataURL(blobData);
     }
 }
+
+export async function createMapView(options) {
+    let map = new MapView(options);
+    await map.initMap();
+    return map;
+}
