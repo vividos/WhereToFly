@@ -40,7 +40,7 @@ const options = {
     plugins: [
         stripPragmaPlugin({
             pragmas: {
-                debug: isRelease
+                debug: !isRelease // keeps pragmas.debug in debug builds
             }
         }),
         copy({
