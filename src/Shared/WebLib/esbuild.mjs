@@ -15,9 +15,7 @@ const options = {
         "./src/js/mapView.js",
         "./src/js/heightProfileView.js",
         "./src/mapView.html",
-        "./src/mapTest.html",
-        "./src/heightProfileView.html",
-        "./src/heightProfileTest.html"
+        "./src/heightProfileView.html"
     ],
     outdir: "./dist",
     bundle: true,
@@ -72,6 +70,12 @@ const options = {
         }),
     ],
     external: ["https", "http", "url", "zlib"]
+}
+
+if (!isRelease) {
+    options.entryPoints.push(
+        "./src/mapTest.html",
+        "./src/heightProfileTest.html");
 }
 
 try {
