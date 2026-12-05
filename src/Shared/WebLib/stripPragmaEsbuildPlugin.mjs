@@ -64,7 +64,7 @@ function stripPragmas(source, pragmas) {
  */
 export function stripPragmaPlugin(options = {}) {
     const pragmas = options.pragmas || {};
-    const filter = /\.(m?[jt]sx?|cjs)$/;
+    const filter = /[\\/]node_modules[\\/]@cesium[\\/].*\.(?:m?[jt]sx?|cjs)$/;
 
     return {
         name: "strip-pragma",
