@@ -10,6 +10,11 @@ const isRelease = buildType === "release";
 
 console.info("building with type " + buildType + ", release=" + isRelease);
 
+const getEnvOrUndefined = (name) => {
+    const value = process.env[name];
+    return value == undefined ? "undefined" : JSON.stringify(value);
+}
+
 const options = {
     entryPoints: [
         "./src/js/mapView.js",
@@ -29,8 +34,8 @@ const options = {
     legalComments: "external",
     define: {
         CESIUM_BASE_URL: JSON.stringify("./js/"),
-        CESIUM_ION_API_KEY: JSON.stringify(process.env.CESIUM_ION_API_KEY),
-        BING_MAPS_API_KEY: JSON.stringify(process.env.BING_MAPS_API_KEY)
+        CESIUM_ION_API_KEY: getEnvOrUndefined("CESIUM_ION_API_KEY"),
+        BING_MAPS_API_KEY: getEnvOrUndefined("BING_MAPS_API_KEY")
     },
     loader: {
         ".html": "copy"
