@@ -3,19 +3,20 @@
 import * as esbuild from "esbuild"
 import { copy } from "esbuild-plugin-copy";
 import { stripPragmaPlugin } from "./stripPragmaEsbuildPlugin.mjs"
+import fs from "node:fs"
 import "dotenv/config"
 
 const buildType = (process.argv[2] || "debug");
 const isRelease = buildType === "release";
 
-console.info("building with type " + buildType + ", release=" + isRelease);
+console.info("Running esbuild with type " + buildType + "...");
 
 const getEnvOrUndefined = (name) => {
     const value = process.env[name];
     return value == undefined ? "undefined" : JSON.stringify(value);
 }
 
-const options = {
+let options = {
     entryPoints: [
         "./src/js/mapView.js",
         "./src/js/heightProfileView.js",
@@ -27,7 +28,6 @@ const options = {
     format: "esm",
     target: "es2020",
     minify: isRelease,
-    minifyWhitespace: isRelease,
     treeShaking: isRelease,
     sourcemap: true,
     metafile: true,
@@ -84,8 +84,16 @@ if (!isRelease) {
 }
 
 try {
-    if (buildType === "debug" || buildType === "release")
-        await esbuild.build(options);
+    if (buildType === "debug" || buildType === "release") {
+        const start = performance.now();
+
+        let result = await esbuild.build(options);
+
+        fs.writeFileSync("./dist/meta.json", JSON.stringify(result.metafile))
+
+        const end = performance.now();
+        console.info("Done in " + ((end - start)/1000).toFixed(1) + "s.");
+    }
     else if (buildType === "watch"){
         const context = await esbuild.context(options);
         await context.watch();
