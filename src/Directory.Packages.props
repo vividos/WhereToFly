@@ -48,10 +48,9 @@
 
   <!-- UI test packages-->
   <ItemGroup>
-    <PackageVersion Include="Appium.WebDriver" Version="5.0.0" />
-    <PackageVersion Include="Plugin.Maui.UITestHelpers.Appium" Version="1.0.0-preview5" />
-    <PackageVersion Include="Plugin.Maui.UITestHelpers.Core" Version="1.0.0-preview5" />
-    <PackageVersion Include="Plugin.Maui.UITestHelpers.NUnit" Version="1.0.0-preview5" />
+    <PackageVersion Include="Plugin.Maui.UITestHelpers.Appium" Version="1.0.0" />
+    <PackageVersion Include="Plugin.Maui.UITestHelpers.Core" Version="1.0.0" />
+    <PackageVersion Include="Plugin.Maui.UITestHelpers.NUnit" Version="1.0.0" />
   </ItemGroup>
 
   <!-- Web project packages-->
