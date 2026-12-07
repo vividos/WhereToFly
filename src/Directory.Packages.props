@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <DotNetMauiVersion>11.0.10</DotNetMauiVersion>
+    <DotNetMauiVersion>11.0.20</DotNetMauiVersion>
     <DotNetMicrosoftPackagesVersion>11.0.0</DotNetMicrosoftPackagesVersion>
   </PropertyGroup>
 
@@ -13,7 +13,7 @@
   <ItemGroup>
     <PackageVersion Include="HtmlAgilityPack" Version="1.13.1" />
     <PackageVersion Include="Markdig" Version="1.6.0" />
-    <PackageVersion Include="Refit" Version="16.4.0" />
+    <PackageVersion Include="Refit" Version="17.1.0" />
     <PackageVersion Include="Sandwych.QuickGraph.Core" Version="1.0.0" />
     <PackageVersion Include="SharpKml.Core" Version="6.1.0" />
     <PackageVersion Include="sqlite-net-pcl" Version="1.11.285" />
@@ -26,7 +26,7 @@
     <PackageVersion Include="Microsoft.AppCenter.Crashes" Version="5.0.7" GeneratePathProperty="true" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="$(DotNetMicrosoftPackagesVersion)" />
     <PackageVersion Include="Microsoft.Maui.Controls" Version="$(DotNetMauiVersion)" />
-    <PackageVersion Include="SkiaSharp.Views.Maui.Controls" Version="4.156.1" />
+    <PackageVersion Include="SkiaSharp.Views.Maui.Controls" Version="4.159.0" />
     <PackageVersion Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
     <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
     <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
@@ -43,7 +43,7 @@
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageVersion Include="NUnit" Version="5.0.0" />
-    <PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
 
   <!-- UI test packages-->
